@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>One Wish Before Dawn</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background:
+        radial-gradient(ellipse at 75% 15%, #18243a 0%, transparent 42%),
+        linear-gradient(160deg, #080d18, #03050b 85%);
+    color: #e8dfd5;
+    font-family: 'Cormorant Garamond', serif;
+    overflow-x: hidden;
+    transition: background 2s ease;
+}
+
+/* NIGHT SKY */
+
+.sky {
+    min-height: 100vh;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    overflow: hidden;
+    transition: filter 2s ease;
+}
+
+.stars {
+    position: absolute;
+    inset: 0;
+    background-image:
+        radial-gradient(1px 1px at 10% 20%, #fff, transparent),
+        radial-gradient(1px 1px at 30% 70%, #aeb9d0, transparent),
+        radial-gradient(2px 2px at 65% 30%, #fff, transparent),
+        radial-gradient(1px 1px at 85% 65%, #fff, transparent),
+        radial-gradient(1px 1px at 45% 45%, #c7cad5, transparent),
+        radial-gradient(2px 2px at 90% 15%, #fff, transparent);
+    background-size: 250px 250px;
+    animation: twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.35; }
+    to { opacity: 0.9; }
+}
+
+/* RED MOON */
+
+.moon {
+    position: absolute;
+    top: 8%;
+    right: 12%;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%,
+        #c85a60, #8e1728 65%, #570d1c);
+    box-shadow:
+        0 0 35px rgba(151, 24, 43, 0.4),
+        0 0 90px rgba(125, 12, 31, 0.18);
+    animation: moonGlow 5s infinite alternate;
+}
+
+@keyframes moonGlow {
+    from { box-shadow: 0 0 30px rgba(151,24,43,.3); }
+    to { box-shadow: 0 0 65px rgba(151,24,43,.55); }
+}
+
+/* CONTENT */
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 700px;
+    width: 100%;
+}
+
+.small-title {
+    color: #a7a5ad;
+    letter-spacing: 5px;
+    font-size: 13px;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(38px, 7vw, 65px);
+    font-weight: 400;
+    color: #eee3dc;
+    margin-bottom: 18px;
+}
+
+.intro {
+    color: #aaa6aa;
+    font-size: 19px;
+    margin-bottom: 35px;
+    font-style: italic;
+}
+
+button {
+    background: transparent;
+    border: 1px solid #87303b;
+    color: #d7b6b5;
+    padding: 13px 32px;
+    font-family: inherit;
+    font-size: 16px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    transition: 0.4s;
+}
+
+button:hover {
+    background: #651b2a;
+    color: white;
+    box-shadow: 0 0 25px rgba(130, 20, 40, 0.3);
+}
+
+/* LETTER */
+
+.letter {
+    display: none;
+    opacity: 0;
+    transform: translateY(25px);
+    margin: 45px auto 0;
+    padding: 40px clamp(22px, 6vw, 55px);
+    width: 100%;
+    max-width: 620px;
+    background:
+        linear-gradient(rgba(240, 225, 203, 0.96),
+                        rgba(220, 202, 177, 0.97));
+    color: #29201e;
+    text-align: left;
+    box-shadow: 0 15px 60px rgba(0,0,0,0.5);
+    border: 1px solid #a68b70;
+    position: relative;
+}
+
+.letter::before {
+    content: "✦";
+    position: absolute;
+    top: 12px;
+    right: 18px;
+    color: #8c2935;
+    font-size: 23px;
+}
+
+.letter.show {
+    display: block;
+    animation: reveal 1.8s forwards;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.letter p {
+    font-size: 19px;
+    line-height: 1.7;
+    margin-bottom: 18px;
+}
+
+.letter .signature {
+    text-align: right;
+    color: #762d36;
+    margin-top: 30px;
+    font-style: italic;
+}
+
+body.opened .sky {
+    background: rgba(0,0,0,0.35);
+}
+
+body.opened .moon {
+    opacity: 0.45;
+}
+
+@media (max-width: 600px) {
+    .moon {
+        width: 95px;
+        height: 95px;
+        top: 5%;
+        right: 7%;
+    }.letter {
+        padding: 35px 22px;
+    }
+
+    .letter p {
+        font-size: 17px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+
+    <div class="stars"></div>
+    <div class="moon"></div>
+
+    <main class="content">
+
+        <div class="small-title">A little wish, just for you</div>
+
+        <h1>One Wish Before Dawn</h1>
+
+        <p class="intro">
+            Some things are worth looking forward to.
+        </p>
+
+        <button id="wishButton" onclick="openLetter()">
+            MAKE A WISH
+        </button>
+
+        <article class="letter" id="letter">
+
+            <p>
+                There's still so much life waiting for us.
+                So many places we're going to visit, things
+                we're going to experience, memories we're
+                going to make, and little adventures we'll
+                look back on someday.
+            </p>
+
+            <p>
+                We're going to build a life together, create
+                a home of our own, and fill it with laughter,
+                warmth, and all the little things that make
+                it ours. We're going to have children, watch
+                them grow, and tell them stories about all
+                the silly things we used to do when it was
+                just the two of us.
+            </p>
+
+            <p>
+                There are so many birthdays ahead, so many
+                ordinary days that will turn into precious
+                memories, and so many chapters of our story
+                that we haven't written yet.
+            </p>
+
+            <p>
+                I can't wait to experience all of it with
+                you. The exciting parts, the quiet ones,
+                the messy days, and everything in between.
+            </p>
+
+            <p>
+                This is only the beginning of everything
+                we still have ahead of us.
+            </p>
+
+            <p class="signature">
+                Your blue lotus. ♡
+            </p>
+
+        </article>
+
+    </main>
+</div>
+
+<script>
+function openLetter() {
+    const letter = document.getElementById("letter");
+    const button = document.getElementById("wishButton");
+
+    letter.classList.add("show");
+    document.body.classList.add("opened");
+
+    button.style.display = "none";
+
+    setTimeout(() => {
+        letter.scrollIntoView({
+            behavior: "smooth",
+            block: "center"
+        });
+    }, 300);
+}
+</script>
+
+</body>
+</html>

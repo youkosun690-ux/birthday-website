@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Letter For My Little Crow</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at 50% 20%, #252333, #0b0c14 75%);
+  color: #e8dfd8;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  padding: 35px 15px;
+  overflow-x: hidden;
+}
+
+.container {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+
+.top-label {
+  font-size: 11px;
+  letter-spacing: 5px;
+  color: #b6a3a9;
+  margin-bottom: 25px;
+}
+
+.raven {
+  font-size: 54px;
+  color: #b8a7ae;
+  text-shadow: 0 0 20px #9b778a66;
+  margin-bottom: 12px;
+}
+
+h1 {
+  font-size: clamp(32px, 7vw, 52px);
+  font-weight: 400;
+  font-style: italic;
+  color: #e6d9d5;
+}
+
+.intro {
+  color: #a99ba3;
+  font-size: 18px;
+  font-style: italic;
+  margin-top: 12px;
+  margin-bottom: 40px;
+}
+
+/* Floating bats */
+
+.bat {
+  position: fixed;
+  color: #a08a9c;
+  opacity: 0.35;
+  font-size: 22px;
+  animation: float 7s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.bat.one {
+  top: 16%;
+  left: 8%;
+}
+
+.bat.two {
+  top: 32%;
+  right: 9%;
+  animation-delay: 2s;
+}
+
+.bat.three {
+  bottom: 17%;
+  left: 12%;
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-18px) rotate(8deg); }
+}
+
+/* Envelope */
+
+.envelope-area {
+  display: flex;
+  justify-content: center;
+  margin: 35px auto;
+  perspective: 900px;
+}
+
+.envelope {
+  position: relative;
+  width: 290px;
+  height: 190px;
+  background: #171721;
+  border: 1px solid #80616b;
+  box-shadow: 0 20px 55px #000b;
+  cursor: pointer;
+  transition: transform 0.4s;
+}
+
+.envelope:hover {
+  transform: translateY(-6px);
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #25212c;
+  clip-path: polygon(0 0, 100% 0, 50% 58%);
+  z-index: 2;
+  transform-origin: top;
+  transition: transform 0.9s;
+  border-bottom: 1px solid #72535c;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.envelope::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #211d28;
+  clip-path: polygon(0 100%, 50% 48%, 100% 100%);
+  z-index: 3;
+}
+
+.envelope-text {
+  position: absolute;
+  z-index: 4;
+  top: 25px;
+  width: 100%;
+  color: #d7c6bf;
+  font-size: 13px;
+  letter-spacing: 3px;
+}
+
+.seal {
+  position: absolute;
+  z-index: 5;
+  top: 73px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #a23c48, #501a28);
+  border: 2px solid #c0807c;
+  color: #efd6c9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 25px;
+  box-shadow: 0 3px 15px #0008;
+  transition: opacity 0.4s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.click-hint {
+  color: #b0a1a7;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 20px;
+}
+
+/* Antique letter */
+
+.letter {
+  display: none;
+  position: relative;
+  margin: 55px auto 25px;
+  max-width: 660px;
+  padding: 45px clamp(22px, 6vw, 60px);
+  text-align: left;
+  background:
+    radial-gradient(ellipse at top left, #f8edda, transparent 55%),
+    radial-gradient(ellipse at bottom right, #d6c1a8, transparent 65%),
+    #e8d8c0;
+  color: #40332e;
+  border: 8px double #342b2a;
+  outline: 1px solid #b19a7e;
+  outline-offset: -15px;
+  box-shadow: 0 20px 65px #000b;
+  animation: reveal 1.5s ease forwards;
+}
+
+.letter::before,
+.letter::after {
+  position: absolute;
+  color: #7d343e;
+  font-size: 32px;
+}
+
+.letter::before {
+  content: "❦";
+  top: 16px;
+  left: 20px;
+}
+
+.letter::after {
+  content: "❦";
+  bottom: 16px;
+  right: 20px;
+}
+
+.letter h2 {
+  font-size: 37px;
+  font-weight: 400;
+  font-style: italic;
+  text-align: center;
+  margin-bottom: 30px;
+  color: #583d3a;
+}.letter p {
+  font-size: 19px;
+  line-height: 1.85;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.letter .signature {
+  text-align: right;
+  font-size: 26px;
+  font-style: italic;
+  margin-top: 35px;
+  color: #713e43;
+}
+
+.ornament {
+  text-align: center;
+  color: #87434b;
+  font-size: 27px;
+  margin: 20px 0;
+}
+
+/* Music button */
+
+.music-link {
+  display: block;
+  width: fit-content;
+  margin: 35px auto 15px;
+  padding: 14px 28px;
+  color: #713e43;
+  border: 1px solid #8b3038;
+  text-decoration: none;
+  letter-spacing: 3px;
+  font-family: Georgia, serif;
+  font-size: 13px;
+  transition: 0.3s;
+}
+
+.music-link:hover {
+  background: #713e43;
+  color: #f5e8d8;
+}
+
+.close-note {
+  text-align: center;
+  color: #a99ba3;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-top: 45px;
+}
+
+@keyframes reveal {
+  from {
+    opacity: 0;
+    transform: translateY(35px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media(max-width: 500px) {
+  .envelope {
+    width: 250px;
+    height: 165px;
+  }
+
+  .letter {
+    padding: 40px 23px;
+  }
+
+  .letter p {
+    font-size: 17px;
+  }
+
+  .bat {
+    font-size: 17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bat one">♟</div>
+<div class="bat two">♟</div>
+<div class="bat three">♟</div>
+
+<main class="container">
+
+  <div class="top-label">A GIFT FROM THE NIGHT</div>
+
+  <div class="raven">♜</div>
+
+  <h1>A little letter for you</h1>
+
+  <p class="intro">
+    Some words are meant to be kept forever.
+  </p>
+
+  <div class="envelope-area">
+    <div class="envelope" id="envelope" onclick="openLetter()">
+      <div class="envelope-text">TO MY LITTLE CROW</div>
+      <div class="seal">♥️</div>
+    </div>
+  </div>
+
+  <div class="click-hint" id="hint">
+    CLICK THE SEAL TO OPEN
+  </div>
+
+  <article class="letter" id="letter">
+
+    <div class="ornament">❦</div>
+
+    <h2>To my little crow,</h2>
+
+    <p>My dearest,
+
+Happy birthday, my cute baby boy.
+
+I wish I could find the perfect words to tell you how much you mean to me, but knowing myself, I'd probably overthink this letter just as much as you overthink literally everything else. So let's just start somewhere.
+
+First of all, I hope you know how incredibly special you are to me.I love how much thought you put into things, even when your own mind refuses to give you a break. I love your intelligence and all the little things that make you who you are. There's so much about you that I admire, and I hope you never forget how precious you are to me.
+
+I know our story hasn't exactly been a fairytale. We've had our ups and downs, our confusing moments, our disagreements, and days when things weren't as easy as we wished they could be. Sometimes we've been a little too much like enemies in love, haven't we?
+
+But somehow, through all those chapters, here we are.
+
+And I think there's something really special about that. Not because everything has always been perfect, but because there's still so much about you that I cherish. I wouldn't want to erase the little things that make our story ours.
+
+I love having someone who feels so uniquely himself. Someone I can tease endlessly, be silly with, share the most random thoughts with, and still feel that little spark of excitement about.
+
+I hope this year brings you the kind of happiness that doesn't make you question whether you deserve it. I hope your mind is a little kinder to you, that you get to accomplish the things you've been dreaming about, and that life gives you plenty of reasons to laugh until you can't breathe.
+
+And selfishly, I hope I get to be part of many more of those moments.
+
+I'll always have a soft spot for you, even when I'm being the most stubborn creature alive. I hope you know that underneath all my stubbornness, teasing, and occasional attitude, there's someone who loves you very, very much..</p>
+
+    <div class="signature">
+      With love,<br>
+      Your blue lotus. ♡
+    </div>
+
+    <div class="ornament">❦</div><a href="music.html" class="music-link">
+      LISTEN TO OUR SONGS
+    </a>
+
+  </article>
+
+  <div class="close-note">
+    FOREVER IN OUR LITTLE WORLD
+  </div>
+
+</main>
+
+<script>
+function openLetter() {
+  const envelope = document.getElementById("envelope");
+  const letter = document.getElementById("letter");
+  const hint = document.getElementById("hint");
+
+  if (letter.style.display === "block") return;
+
+  envelope.classList.add("open");
+  hint.style.display = "none";
+
+  setTimeout(() => {
+    letter.style.display = "block";
+
+    setTimeout(() => {
+      letter.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }, 150);
+
+  }, 650);
+}
+</script>
+
+</body>
+</html>
